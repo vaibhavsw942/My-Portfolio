@@ -1,0 +1,10 @@
+{% extends "admin/base.html" %}
+{% block body %}
+<form method="post" action="{{ url_for('admin.login') }}" class="card loginbox">
+  <h1>Owner login</h1>
+  {% if not configured %}<p class="flash err">ADMIN_PASSWORD is not set on the server.</p>{% endif %}
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <input type="password" name="password" placeholder="Admin password" autofocus autocomplete="current-password" required>
+  <button class="btn solid">Login</button>
+</form>
+{% endblock %}

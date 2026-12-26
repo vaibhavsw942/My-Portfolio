@@ -1,0 +1,18 @@
+{% extends "admin/base.html" %}
+{% block body %}
+<form method="post" action="{{ url_for('admin.save', kind='project') }}" enctype="multipart/form-data" class="card formbox">
+  <h1>{{ 'Edit' if item.id else 'Add' }} project</h1>
+  <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="orig_id" value="{{ item.id or '' }}">
+  <label>Title *<input name="Title" value="{{ item.Title or '' }}" required maxlength="160"></label>
+  <label>Description<textarea name="Description" rows="3">{{ item.Description or '' }}</textarea></label>
+  <label>Cover image link<input name="Img" value="{{ item.Img or '' }}" placeholder="https://... or leave empty"></label>
+  <label>...or upload image (JPG/PNG/WEBP, under 3 MB)<input type="file" name="Img_file" accept="image/*"></label>
+  <div class="two"><label>Live demo link<input name="Link" value="{{ item.Link or '' }}" placeholder="https://..."></label>
+  <label>GitHub link (type Private if private)<input name="Github" value="{{ item.Github or '' }}"></label></div>
+  <label>Tech stack (comma separated)<input name="TechStack" value="{{ (item.TechStack or [])|join(', ') }}"></label>
+  <label>Key features (one per line)<textarea name="Features" rows="5">{{ (item.Features or [])|join('\n') }}</textarea></label>
+  <div class="two"><label class="chk"><input type="checkbox" name="visible" value="1" {{ 'checked' if item.visible != false }}> Show to visitors</label>
+  <label>Order (small = first, empty = auto)<input name="order" type="number" step="any" value="{{ item.order if item.order is not none else '' }}"></label></div>
+  <div><button class="btn solid">Save</button> <a class="btn" href="{{ url_for('admin.home', tab='project') }}">Cancel</a></div>
+</form>
+{% endblock %}

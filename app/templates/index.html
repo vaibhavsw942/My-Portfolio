@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block head %}
+<script type="application/ld+json">
+{{ {"@context": "https://schema.org", "@type": "Person", "name": "Vaibhav Suryawanshi",
+    "url": site + "/", "image": site + "/static/img/photo.jpg",
+    "jobTitle": "Aspiring AI Engineer, ML Engineer and Data Scientist",
+    "sameAs": [links.github, links.linkedin, links.instagram]} | tojson }}
+</script>
+<script type="application/ld+json">
+{{ {"@context": "https://schema.org", "@type": "WebSite", "name": "Vaibhav Suryawanshi", "url": site + "/"} | tojson }}
+</script>
+{% endblock %}
+{% block body %}
+<div class="welcome" id="welcome" aria-hidden="true"><h1 class="grad">Welcome To My<br>Portfolio Website</h1><p>Vaibhav Suryawanshi</p></div>
+<nav class="nav" id="nav">
+  <a href="#home" class="brand">Vaibhav Suryawanshi</a>
+  <button class="burger" id="burger" aria-label="Menu">&#9776;</button>
+  <div class="links" id="links">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<main>
+<section id="home" class="hero wrap">
+  <div class="hero-text">
+    <span class="badge">&#10024; Ready to Innovate</span>
+    <h1><span class="grad-w">Aspiring</span><br><span class="grad">AI &amp; Data</span></h1>
+    <p class="typing"><span id="typed"></span><span class="caret"></span></p>
+    <p class="lead">Hi, I'm Vaibhav Suryawanshi, an MCA student working toward roles as an AI Engineer, ML Engineer and Data Scientist. I build with Python, SQL, pandas and NumPy, and I'm growing my skills in machine learning and applied AI.</p>
+    <div class="chips">{% for t in ["Python","SQL","Pandas","NumPy"] %}<span class="chip">{{ t }}</span>{% endfor %}</div>
+    <div class="cta">
+      <a class="btn" href="#portfolio">Projects &rarr;</a>
+      <a class="btn" href="#contact">Contact &rarr;</a>
+    </div>
+    <div class="social">
+      <a href="{{ links.github }}" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+      <a href="{{ links.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
+      <a href="{{ links.instagram }}" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>
+    </div>
+  </div>
+  <div class="hero-anim"><img src="{{ url_for('static', filename='img/coding.gif') }}" alt=""></div>
+</section>
+
+<section id="about" class="wrap sec">
+  <h2 class="title">About Me</h2>
+  <p class="sub">Transforming ideas into digital experiences</p>
+  <div class="about">
+    <img class="avatar" src="{{ url_for('static', filename='img/photo.jpg') }}" alt="Vaibhav Suryawanshi" width="320" height="320">
+    <div>
+      <h3 class="hello">Hello, I'm <span class="grad">Vaibhav Suryawanshi</span></h3>
+      <p class="lead">I'm an MCA student at Navsahyadri Group of Institutes, Pune (Savitribai Phule Pune University), with a BCS degree (Grade A+) from Dr. Babasaheb Ambedkar Marathwada University. I'm building my career toward AI Engineer, ML Engineer and Data Scientist roles, with a strong base in Python, SQL, pandas and NumPy. I have completed certifications from Google, IBM, Microsoft and NASSCOM FutureSkills Prime, including a Gold-level Full Stack Data Science and AI program, and I'm looking for opportunities to learn and grow in data and AI.</p>
+      <div class="cta">
+        <a class="btn" href="{{ url_for('static', filename='Vaibhav_Suryawanshi_Resume.pdf') }}" target="_blank" rel="noopener">Download CV</a>
+        <a class="btn" href="#portfolio">View Projects</a>
+      </div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>{{ projects|length }}</b><span>Total Projects</span><small>Hands-on projects built</small></div>
+    <div class="stat"><b>{{ certs|length }}</b><span>Certificates</span><small>Professional skills validated</small></div>
+    <div class="stat"><b>{{ years }}</b><span>Years in Computer Science</span><small>From HSC to MCA, still learning</small></div>
+  </div>
+</section>
+
+<section id="portfolio" class="wrap sec">
+  <h2 class="title">Portfolio Showcase</h2>
+  <p class="sub">Explore my journey through projects, certifications, and technical expertise.</p>
+  <div class="tabs" role="tablist">
+    <button class="tab on" data-tab="projects">Projects</button>
+    <button class="tab" data-tab="certs">Certificates</button>
+    <button class="tab" data-tab="stack">Tech Stack</button>
+  </div>
+
+  <div class="panel on" id="p-projects">
+    {% if projects %}
+    <div class="grid2">
+      {% for p in projects %}
+      <article class="card">
+        {% if p.Img %}<img class="cover" src="{{ p.Img }}" alt="{{ p.Title }}" loading="lazy">{% endif %}
+        <h3>{{ p.Title }}</h3>
+        <p class="clamp">{{ p.Description }}</p>
+        <div class="row">
+          {% if p.Link %}<a href="{{ p.Link }}" target="_blank" rel="noopener" class="lnk">Live Demo &#8599;</a>{% else %}<span class="muted">Demo Not Available</span>{% endif %}
+          <a class="btn sm" href="{{ url_for('project', pid=p.id) }}">Details &rarr;</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}<p class="muted center">Projects coming soon.</p>{% endif %}
+  </div>
+
+  <div class="panel" id="p-certs">
+    <div class="grid3" id="certGrid">
+      {% for c in certs %}
+      <article class="card cert{% if loop.index > 6 %} extra{% endif %}">
+        {% if c.Img %}<a href="{{ c.File or c.Img }}" target="_blank" rel="noopener"><img class="cover top" src="{{ c.Img }}" alt="{{ c.Title }}" loading="lazy"></a>{% endif %}
+        <h3>{{ c.Title }}</h3>
+        <p class="muted">{{ c.Issuer }}</p>
+        <p class="date">{{ c.Date }}</p>
+        {% if c.File %}<a href="{{ c.File }}" target="_blank" rel="noopener" class="lnk">View Certificate &#8599;</a>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+    {% if certs|length > 6 %}<button class="btn sm more" id="moreCerts">See More</button>{% endif %}
+  </div>
+
+  <div class="panel" id="p-stack">
+    <div class="stack">{% for name, color in stack %}<div class="tech" style="--c: {{ color }}"><i></i>{{ name }}</div>{% endfor %}</div>
+  </div>
+</section>
+
+<section id="contact" class="wrap sec">
+  <h2 class="title">Get in Touch</h2>
+  <p class="sub">Have something to discuss? Message me on LinkedIn or Instagram{% if links.email %}, or send an email{% endif %}.</p>
+  <div class="grid3 contact">
+    <a class="card cl" href="{{ links.linkedin }}" target="_blank" rel="noopener"><h3>LinkedIn</h3><p class="muted">@vaibhavsw942</p></a>
+    <a class="card cl" href="{{ links.github }}" target="_blank" rel="noopener"><h3>GitHub</h3><p class="muted">@vaibhavsw942</p></a>
+    <a class="card cl" href="{{ links.instagram }}" target="_blank" rel="noopener"><h3>Instagram</h3><p class="muted">@vaibhav._suryawanshi</p></a>
+    {% if links.email %}<a class="card cl" href="mailto:{{ links.email }}"><h3>Email</h3><p class="muted">{{ links.email }}</p></a>{% endif %}
+  </div>
+</section>
+</main>
+<footer class="foot">&copy; 2026 <a href="{{ links.github }}">Vaibhav Suryawanshi</a>. All Rights Reserved.</footer>
+{% endblock %}

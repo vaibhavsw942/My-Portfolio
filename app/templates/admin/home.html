@@ -1,0 +1,48 @@
+{% extends "admin/base.html" %}
+{% macro list(kind, items) %}
+  <a class="btn solid" href="{{ url_for('admin.edit', kind=kind) }}">+ Add {{ kind }}</a>
+  <ul class="items">
+  {% for it in items %}
+    <li class="card item">
+      {% if it.Img %}<img src="{{ it.Img }}" alt="">{% else %}<div class="ph"></div>{% endif %}
+      <div class="meta"><b>{{ it.Title }}</b>
+        <small>{% if kind == 'project' %}{{ it.TechStack|join(', ') }}{% else %}{{ [it.Issuer, it.Date]|select|join(' - ') }}{% endif %}</small></div>
+      <span class="pill {{ 'hid' if it.visible == false else 'vis' }}">{{ 'Hidden' if it.visible == false else 'Visible' }}</span>
+      <a class="btn sm" href="{{ url_for('admin.edit', kind=kind, id=it.id) }}">Edit</a>
+      <form method="post" action="{{ url_for('admin.toggle', kind=kind) }}"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="id" value="{{ it.id }}"><button class="btn sm">{{ 'Show' if it.visible == false else 'Hide' }}</button></form>
+      <form method="post" action="{{ url_for('admin.delete', kind=kind) }}" onsubmit="return confirm('Delete this item? This cannot be undone.')"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="id" value="{{ it.id }}"><button class="btn sm danger">Delete</button></form>
+    </li>
+  {% else %}<li class="muted">Nothing here yet.</li>{% endfor %}
+  </ul>
+{% endmacro %}
+{% block body %}
+<div class="topbar"><h1>Portfolio admin</h1>
+  <div><a class="btn sm" href="/">View site</a>
+  <form method="post" action="{{ url_for('admin.logout') }}" class="inl"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn sm">Logout</button></form></div></div>
+<p class="muted">Only you can see this page. Visitors see only items marked Visible. Changes show on the site immediately.</p>
+<div class="tabs left">
+  <a class="tab {{ 'on' if tab=='project' }}" href="?tab=project">Projects</a>
+  <a class="tab {{ 'on' if tab=='certificate' }}" href="?tab=certificate">Certificates</a>
+  <a class="tab {{ 'on' if tab=='csv' }}" href="?tab=csv">CSV</a>
+</div>
+{% if tab == 'project' %}{{ list('project', projects) }}
+{% elif tab == 'certificate' %}{{ list('certificate', certs) }}
+{% else %}
+<div class="card formbox">
+  <h3>CSV import / export</h3>
+  {% for kind, label in (('certificate','Certificates'),('project','Projects')) %}
+  <div class="csvrow">
+    <b>{{ label }}</b>
+    <p class="muted small">Columns: <code>{{ cols[kind]|join(', ') }}</code>{% if kind == 'project' %}<br>TechStack and Features: separate several values with |  (example: Python|Flask|MongoDB){% endif %}<br>visible = true/false. order is optional. Same {{ 'id' if kind == 'project' else 'title' }} = update, new = add.</p>
+    <a class="btn sm" href="{{ url_for('admin.csv_template', kind=kind) }}">Blank template</a>
+    <a class="btn sm" href="{{ url_for('admin.csv_export', kind=kind) }}">Export current</a>
+    <form method="post" action="{{ url_for('admin.csv_import') }}" enctype="multipart/form-data" class="inl">
+      <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="kind" value="{{ kind }}">
+      <input type="file" name="csv" accept=".csv,text/csv" required><button class="btn sm solid">Import CSV</button>
+    </form>
+  </div>
+  {% endfor %}
+  <p class="muted small">Image / file columns take a link or a site path. To attach a file from your computer, use Add / Edit and choose the file.</p>
+</div>
+{% endif %}
+{% endblock %}

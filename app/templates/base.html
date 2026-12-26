@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Vaibhav Suryawanshi | AI, ML and Data Science Portfolio{% endblock %}</title>
+  <meta name="description" content="{% block desc %}Hi, I'm Vaibhav Suryawanshi, an MCA student aiming for AI Engineer, ML Engineer and Data Scientist roles, skilled in Python, SQL, pandas and NumPy. Explore my projects, certifications and skills.{% endblock %}">
+  <meta name="keywords" content="Vaibhav Suryawanshi, AI Engineer, ML Engineer, Data Scientist, Python, SQL, pandas, NumPy, MCA student, portfolio">
+  <meta name="application-name" content="Vaibhav Suryawanshi">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Vaibhav Suryawanshi">
+  <meta property="og:title" content="{{ self.title() }}">
+  <meta property="og:description" content="{{ self.desc() }}">
+  <meta property="og:image" content="{{ site }}/static/img/photo.jpg">
+  <link rel="canonical" href="{{ site }}{{ request.path }}">
+  <link rel="icon" type="image/jpeg" href="{{ url_for('static', filename='img/favicon.jpg') }}">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+{% block body %}{% endblock %}
+<script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</body>
+</html>

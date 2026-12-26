@@ -1,0 +1,2 @@
+id,Title,Description,Img,Link,Github,TechStack,Features,visible,order
+my-new-project,My New Project,Short description here,/project-dplac.jpg,https://example.com,https://github.com/vaibhavsw942/repo,Python|Flask|MongoDB,Feature one|Feature two,true,

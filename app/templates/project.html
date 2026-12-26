@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ p.Title }} | Vaibhav Suryawanshi{% endblock %}
+{% block desc %}{{ p.Description[:155] }}{% endblock %}
+{% block body %}
+<div class="wrap sec detail">
+  <a class="btn sm" href="{{ url_for('home') }}#portfolio">&larr; Back</a>
+  <p class="crumb">Projects &rsaquo; <b>{{ p.Title }}</b></p>
+  <div class="dgrid">
+    <div>
+      <h1 class="grad dtitle">{{ p.Title }}</h1>
+      <p class="lead">{{ p.Description }}</p>
+      <div class="stats two">
+        <div class="stat"><b>{{ p.TechStack|length }}</b><span>Technologies</span></div>
+        <div class="stat"><b>{{ p.Features|length }}</b><span>Key Features</span></div>
+      </div>
+      <div class="cta">
+        {% if p.Link %}<a class="btn" href="{{ p.Link }}" target="_blank" rel="noopener">Live Demo &#8599;</a>{% endif %}
+        {% if p.Github and p.Github != 'Private' %}<a class="btn" href="{{ p.Github }}" target="_blank" rel="noopener">GitHub &#8599;</a>
+        {% elif p.Github == 'Private' %}<span class="btn dim">Source code is private</span>{% endif %}
+      </div>
+      <h3 class="h3">Technologies Used</h3>
+      <div class="chips vis">{% for t in p.TechStack %}<span class="chip">{{ t }}</span>{% else %}<span class="muted">No technologies added.</span>{% endfor %}</div>
+    </div>
+    <div>
+      {% if p.Img %}<img class="cover big" src="{{ p.Img }}" alt="{{ p.Title }}">{% endif %}
+      <div class="card feat">
+        <h3>&#9733; Key Features</h3>
+        <ul>{% for f in p.Features %}<li>{{ f }}</li>{% else %}<li class="muted">No features added.</li>{% endfor %}</ul>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="foot">&copy; 2026 Vaibhav Suryawanshi. All Rights Reserved.</footer>
+{% endblock %}
